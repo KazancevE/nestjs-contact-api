@@ -1,0 +1,41 @@
+{
+  "info": {
+    "name": "Landing Contact API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }],
+  "item": [
+    {
+      "name": "POST /api/contact - valid request",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/contact",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ivan Petrov\",\n  \"phone\": \"+79991234567\",\n  \"email\": \"ivan@example.com\",\n  \"comment\": \"Здравствуйте! Хочу обсудить разработку лендинга для моей компании.\",\n  \"source\": \"landing-page\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/contact - validation error",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/contact",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"I\",\n  \"phone\": \"abc\",\n  \"email\": \"not-an-email\",\n  \"comment\": \"hi\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "GET /api/metrics",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/metrics" }
+    }
+  ]
+}
